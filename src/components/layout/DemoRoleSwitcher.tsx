@@ -25,9 +25,9 @@ export function DemoRoleSwitcher() {
   const currentLabel = ROLE_OPTIONS.find((r) => r.role === state.role)?.label ?? state.role;
 
   return (
-    <div className="fixed top-16 right-3 md:top-auto md:right-auto md:bottom-4 md:left-3 z-40 flex flex-col-reverse md:flex-col items-end md:items-start">
+    <div className="fixed bottom-20 left-3 md:bottom-4 z-40 flex flex-col items-start">
       {open && (
-        <div className="mt-2 md:mt-0 md:mb-2 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl bg-navy-950 text-white border border-slate-700 shadow-2xl overflow-hidden">
+        <div className="mb-2 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl bg-navy-950 text-white border border-slate-700 shadow-2xl overflow-hidden">
           <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800">
             <div>
               <p className="text-xs font-bold tracking-wide text-action-300">DEMO ROLE SWITCHER</p>
