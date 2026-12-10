@@ -1,0 +1,1529 @@
+Mekina Plus — Complete System Design and Google AI Studio Master Prompts
+Based on your uploaded Mekina Plus – Product Development Plan (27 pages), my recommendation is to build Mekina Plus as a professional, responsive vehicle marketplace with three connected experiences:
+1. Public Website: For visitors and vehicle buyers to discover, search, compare and evaluate vehicles.
+2. Seller and Buyer Platform: For individual sellers, dealers, importers, brokers and registered buyers to manage their activities.
+3. Administration Web Application: For moderators, verification officers and administrators to control the marketplace, verify identities, manage listings and monitor platform activities.
+The most important architectural decision is to use one React 19 + TypeScript codebase for the web platform, with responsive interfaces for desktop, tablet and mobile browsers. The Android application can be developed as a separate Flutter application later, sharing the same backend APIs.
+
+Your document describes Android as a future improvement, not part of the initial MVP. Therefore, the mobile-responsive website and the future native Android app should be treated as two different deliverables. (PDF pages 8 and 9.) mekina(2).pdf
+
+
+The goal is not simply to generate beautiful screens. Every screen must have a working purpose, navigation, forms, validation, permissions, loading states and realistic interactions.
+1. Recommended system architecture
+Mekina Plus Platform
+React 19 + TypeScript
+
+Shared design system and responsive web application
+
+Public Website
+
+Visitors and buyers
+
+
+User Dashboard
+
+Buyers and sellers
+
+
+Operations Portal
+
+Moderators and inspectors
+
+
+Admin Portal
+
+Platform administrators
+
+
+
+
+Shared API and Authentication Layer
+
+REST API · RBAC · Validation · Notifications · Audit logs
+
+
+Backend and Infrastructure
+
+FastAPI · PostgreSQL · File Storage · Background Jobs · Monitoring
+
+
+Recommended frontend technologies
+Technology	Purpose
+React 19	Component-based UI
+TypeScript	Type safety
+Vite	Development and build
+Tailwind CSS	Responsive styling
+React Router	Application routing
+TanStack Query	API data fetching and caching
+React Hook Form	Form management
+Zod	Runtime validation
+Zustand	Lightweight shared state
+Recharts	Admin analytics
+Lucide React	Consistent icons
+Playwright	End-to-end testing
+Vitest	Unit and component testing
+
+Use React 19 with TypeScript throughout. Do not mix JavaScript and TypeScript unnecessarily.
+2. Complete prototype and screen inventory
+Here is the recommended organization of the system. These are screen specifications derived from the product requirements, not a claim that every screen is explicitly named in the PDF.
+A. Public website — visitor and buyer
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+17
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Figure	Screen name	Main functionality
+WEB-01	Homepage	Navigation, hero, vehicle search, featured vehicles
+WEB-02	Vehicle Categories	Cars, trucks, pickups, vans, buses, motorcycles, Bajaj
+WEB-03	Vehicle Search	Search by make, model, keyword
+WEB-04	Search Results	Vehicle cards and result counts
+WEB-05	Advanced Filters	Price, year, mileage, fuel, transmission, location
+WEB-06	Sorting	Price, newest, year, mileage, relevance
+WEB-07	Vehicle Details	Full specifications, photos, seller information
+WEB-08	Vehicle Gallery	Full-screen image viewer
+WEB-09	Price Insights	Indicative market price range
+WEB-10	Compare Vehicles	Compare up to four vehicles
+WEB-11	Dealer Storefront	Dealer profile and inventory
+WEB-12	Importer Storefront	Importer stock and arrival status
+WEB-13	Seller Profile	Seller information and verification badges
+WEB-14	Contact Seller	Masked phone, reveal, WhatsApp
+WEB-15	Public Search Links	Shareable search and listing pages
+WEB-16	Report Listing	Report misleading or suspicious listings
+WEB-17	Login	Ethiopian phone number authentication
+WEB-18	OTP Verification	Six-digit verification
+WEB-19	Registration	User account creation
+WEB-20	About Mekina Plus	Platform information and trust
+WEB-21	Terms and Privacy	Legal information
+
+B. Buyer dashboard
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+15
+
+
+
+
+
+
+
+
+
+
+
+Figure	Screen name	Main functionality
+BUY-01	Buyer Overview	Account summary and recent activities
+BUY-02	My Profile	Name, phone, city
+BUY-03	My Favorites	Saved vehicles
+BUY-04	Saved Searches	Stored search filters
+BUY-05	Search Alerts	Matching vehicle notifications
+BUY-06	Vehicle Comparison	Saved comparison tray
+BUY-07	My Conversations	Buyer-seller chats
+BUY-08	Chat Details	Listing-based messaging
+BUY-09	Inspection Requests	Submit inspection requests
+BUY-10	Inspection Tracking	Request progress
+BUY-11	Inspection Report	View or download PDF
+BUY-12	Notifications	Alerts and updates
+BUY-13	Account Settings	Session and account preferences
+
+C. Seller dashboard
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+16
+
+
+
+
+
+
+
+
+
+
+
+Figure	Screen name	Main functionality
+SELL-01	Seller Overview	Listings, views and activity
+SELL-02	Seller Profile	Personal or business details
+SELL-03	Seller Verification	Identity or business documents
+SELL-04	My Listings	Manage vehicle inventory
+SELL-05	Create Listing	New vehicle registration
+SELL-06	Vehicle Information	Make, model, year, condition
+SELL-07	Technical Specifications	Engine, fuel, transmission
+SELL-08	Vehicle Photos	Upload and reorder photos
+SELL-09	Pricing and Location	ETB price and approximate location
+SELL-10	Listing Preview	Review before submission
+SELL-11	Listing Status	Draft, pending, published, rejected
+SELL-12	Edit Listing	Update vehicle details
+SELL-13	Pause or Resume	Control listing availability
+SELL-14	Mark as Sold	Confirm completed sale
+SELL-15	Listing Performance	Views and contact activity
+SELL-16	Promotions	Visibility packages
+SELL-17	Subscription Management	Dealer subscription tiers
+SELL-18	Messages	Respond to interested buyers
+SELL-19	Storefront Management	Business profile and inventory
+
+D. Additional seller-specific interfaces
+Seller	Specialized interfaces
+Individual	Personal verification, maximum two active listings
+Dealer	Business storefront, inventory, subscription quota
+Importer	Port of origin, pre-order, in-transit, customs clearing, arrival date
+Broker	Owner information, broker disclosure and identity verification
+
+The broker disclaimer must remain visible on listing cards, details pages and share previews:
+Listed by Broker: [Name] on behalf of Vehicle Owner.
+
+These rules are important because your product plan defines different permissions and requirements for each seller type. (PDF pages 6–7 and 10.) mekina(2).pdf
+
+E. Moderator and operations website
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+16
+
+
+
+
+
+
+
+
+
+
+
+This should be a separate protected web portal, not a normal seller dashboard with extra buttons.
+Figure	Screen name	Main functionality
+MOD-01	Operations Overview	Pending work and activity
+MOD-02	Listing Review Queue	Listings awaiting moderation
+MOD-03	Listing Review Details	Vehicle information and evidence
+MOD-04	Automated Check Results	Duplicate, suspicious price and image flags
+MOD-05	Approve Listing	Approve eligible listings
+MOD-06	Reject Listing	Reject with a reason
+MOD-07	Request Corrections	Return listing to seller
+MOD-08	Community Reports	Reports submitted by users
+MOD-09	Report Investigation	Review reported listings and history
+MOD-10	Seller Suspension	Suspend accounts when authorized
+MOD-11	Inspection Queue	Manage inspection requests
+MOD-12	Inspector Assignment	Assign authorized inspectors
+MOD-13	Inspection Scheduling	Record date, time and place
+MOD-14	Inspection Report Review	Validate uploaded PDF reports
+MOD-15	Seller Notifications	Review moderation communication
+
+F. Admin website
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+13
+
+
+
+
+
+
+
+
+
+
+
+The administrator needs a comprehensive management portal.
+Figure	Screen name	Main functionality
+ADM-01	Admin Dashboard	Overall platform statistics
+ADM-02	Analytics Dashboard	Listings, users and activity
+ADM-03	User Management	Search and manage accounts
+ADM-04	User Details	Account information and history
+ADM-05	Roles and Permissions	Configure access control
+ADM-06	Identity Verification Queue	Review identity submissions
+ADM-07	Identity Document Review	Review Fayda ID or passport
+ADM-08	Business Verification	Review dealer trade licenses
+ADM-09	Importer Verification	Review import licenses
+ADM-10	Verification History	Previous verification decisions
+ADM-11	Vehicle Catalog	Manage vehicle categories
+ADM-12	Vehicle Makes	Manage manufacturers
+ADM-13	Vehicle Models	Manage vehicle models
+ADM-14	Vehicle Variants	Manage vehicle variants
+ADM-15	Location Management	Region, city, sub-city, woreda, neighborhood
+ADM-16	Listing Management	Search and manage all listings
+ADM-17	Listing Lifecycle	View listing status and transitions
+ADM-18	Promotions Management	Manage featured listings
+ADM-19	Subscription Plans	Manage dealer tiers
+ADM-20	Subscription Activation	Activate after payment confirmation
+ADM-21	Inspection Management	Monitor inspection workflows
+ADM-22	Inspector Management	Manage authorized inspectors
+ADM-23	Price Insights Configuration	Manage benchmark rules
+ADM-24	Reports Management	Review reports and enforcement
+ADM-25	Audit Logs	Review permanent activity records
+ADM-26	Platform Settings	Configure global settings
+ADM-27	Notifications Management	Monitor system notifications
+ADM-28	Abuse and Security Monitoring	Review suspicious activity
+ADM-29	System Health	Monitor application and infrastructure
+ADM-30	Admin Profile	Administrator account settings
+
+Important: Do not allow administrators to edit or delete historical audit log entries. Administrative actions should themselves be recorded in the audit log.
+
+The PDF specifies that verification documents, role changes, moderation, catalog management and audit logs are administrator responsibilities. (PDF pages 6–7 and 14.) mekina(2).pdf
+
+3. Mobile-responsive design — essential requirements
+The website must work properly on mobile browsers even before the native Android application is developed.
+
+
+
+
+
+
+
+
+
+
+Mobile website
+
+320–767px
+
+
+
+
+
+
+
+
+
+
+
+Tablet website
+
+768–1023px
+
+
+
+
+
+
+
+
+
+
+
+Desktop website
+
+1024–1439px
+
+
+
+
+
+
+
+
+
+
+
+Large desktop
+
+1440px and above
+
+
+Responsive behavior for each application
+Component	Desktop	Mobile
+Navigation	Full navigation bar	Compact menu
+Search	Wide search bar	Full-width search
+Vehicle grid	3–4 columns	1–2 columns
+Filters	Left sidebar	Filter drawer
+Vehicle details	Gallery beside details	Stacked layout
+Comparison	Horizontal table	Scrollable comparison
+Dashboard	Sidebar navigation	Drawer or bottom navigation
+Data tables	Full data table	Responsive cards or controlled scrolling
+Forms	Multi-column layout	Single-column layout
+Chat	Two-column layout	Full-screen conversation
+Modals	Centered dialog	Bottom sheet where appropriate
+
+Mobile navigation recommendation
+Mekina Plus
+
+Search vehicles...
+
+
+
+
+
+
+
+
+
+
+
+
+Featured vehicles
+
+
+
+
+
+
+
+
+
+
+Toyota Corolla
+
+ETB 2,500,000
+
+
+
+
+
+
+
+
+
+
+
+Toyota Hilux
+
+ETB 4,200,000
+
+
+
+
+Illustrative mobile layout, not live application functionality.
+My recommendation:
+- Public mobile website: bottom navigation for Home, Search, Favorites, Messages and Account.
+- Seller mobile dashboard: bottom navigation for Overview, Listings, Add Listing, Messages and Profile.
+- Admin mobile interface: compact navigation drawer, readable management cards and responsive tables. Keep complex bulk-management actions optimized for desktop.
+Do not simply shrink the desktop interface. Redesign the layout based on the available screen width.
+4. Professional design system
+I recommend a premium automotive identity for Mekina Plus.
+Mekina Plus Design Tokens
+
+Navy#10263E
+
+Blue#1F3A56
+
+Light#F5F6F8
+
+White#FFFFFF
+
+Gold#D5A63C
+
+
+Visual standards
+- Professional automotive photography.
+- Clear typography and readable hierarchy.
+- Flat, solid colors.
+- Consistent spacing and alignment.
+- Minimal shadows and borders.
+- Small gold accents for important highlights.
+- No unnecessary gradients, glass effects or excessive animations.
+- Consistent buttons, forms, tables and badges.
+
+Typography recommendation:
+- Headings: Inter or Manrope.
+- Body: Inter.
+- Data tables: Inter with tabular numerals.
+- Use consistent font weights and avoid excessive font styles.
+
+5. The best Google AI Studio master prompt
+This is the most important part. Copy the following prompt into Google AI Studio.
+
+It is designed to make the AI act as a senior software architect, UI/UX designer and React 19 + TypeScript engineer instead of generating disconnected sample screens.
+Recommended master prompt
+MASTER DEVELOPMENT PROMPT — MEKINA PLUS
+1. YOUR ROLE
+Act as a world-class Senior Software Architect, Senior React 19 Engineer, TypeScript Specialist, UI/UX Designer, Responsive Web Developer, Database Architect and QA Engineer.
+
+Your responsibility is to design and implement a complete, production-oriented vehicle marketplace named Mekina Plus, specifically designed for the Ethiopian automotive market.
+
+Do not build a simple landing page or static UI demonstration.
+
+Build a complete, modular, responsive, professional application with connected screens, functional interactions, reusable components, realistic business workflows, role-based access control and maintainable architecture.
+
+Follow the supplied Mekina Plus Product Development Plan as the primary functional specification.
+
+Do not invent business rules that contradict the specification.
+2. TECHNOLOGY STACK
+Use the following frontend technologies:
+- React 19
+- TypeScript with strict mode
+- Vite
+- Tailwind CSS
+- React Router
+- TanStack Query
+- Zustand
+- React Hook Form
+- Zod
+- Lucide React
+- Recharts
+- Vitest
+- React Testing Library
+- Playwright
+Use modern React functional components and hooks.
+
+Use TypeScript for every component, page, hook, service, utility, state store and API type.
+
+Avoid JavaScript files unless a configuration tool specifically requires them.
+
+Do not use deprecated React patterns.
+
+Do not use any unless absolutely necessary and documented.
+
+Do not put all application logic into one component.
+3. PRODUCT OVERVIEW
+Mekina Plus is an Ethiopian vehicle discovery and marketplace platform.
+
+The platform allows users to:
+- Discover vehicles.
+- Search and filter listings.
+- Compare vehicles.
+- Evaluate indicative market prices.
+- Contact sellers.
+- Request independent vehicle inspections.
+- Verify seller identities and business documents.
+- Manage vehicle listings.
+- Operate dealer and importer storefronts.
+Vehicle categories:
+1. Passenger cars.
+2. Commercial trucks.
+3. Pickups.
+4. Vans and buses.
+5. Motorcycles and Bajaj three-wheelers.
+Vehicle conditions:
+- Brand New.
+- Foreign Used.
+- Local Used.
+Powertrains:
+- Petrol.
+- Diesel.
+- HEV.
+- PHEV.
+- BEV.
+All vehicle prices must be represented in Ethiopian Birr (ETB).
+
+The marketplace is a discovery and trust platform. Vehicle transactions and final payments happen offline between buyers and sellers.
+
+Do not implement shopping carts, vehicle checkout, escrow or vehicle transaction payments.
+4. USER ROLES
+Implement separate permissions and interfaces for:
+1. Visitor.
+2. Buyer.
+3. Individual Seller.
+4. Dealer.
+5. Importer.
+6. Broker (Delala).
+7. Moderator.
+8. Admin.
+Implement secure role-based access control.
+
+A user must never access an unauthorized route or perform an unauthorized operation.
+
+Seller-specific business rules:
+- Individual sellers: maximum two active listings.
+- Dealers: public storefront, business information and subscription-based listing quotas.
+- Importers: vehicle stock status, port of origin and estimated arrival.
+- Brokers: mandatory ownership disclosure on every listing.
+Use the exact broker disclosure:
+
+"Listed by Broker: [Name] on behalf of Vehicle Owner".
+5. APPLICATION STRUCTURE
+Build four major application areas.
+A. Public Website
+Implement:
+- Homepage.
+- Vehicle categories.
+- Vehicle search.
+- Advanced filters.
+- Search results.
+- Vehicle details.
+- Vehicle photo gallery.
+- Price insights.
+- Vehicle comparison.
+- Dealer storefront.
+- Importer storefront.
+- Seller profiles.
+- Contact seller.
+- WhatsApp contact.
+- Report listing.
+- Login.
+- Registration.
+- OTP verification.
+- About page.
+- Terms and privacy pages.
+Public discovery must work without login.
+B. Buyer Dashboard
+Implement:
+- Dashboard overview.
+- Buyer profile.
+- Favorites.
+- Saved searches.
+- Search alerts.
+- Vehicle comparison.
+- Conversations.
+- Listing-based chat.
+- Inspection requests.
+- Inspection tracking.
+- Inspection report viewer.
+- Notifications.
+- Account settings.
+C. Seller Dashboard
+Implement:
+- Seller overview.
+- Seller profile.
+- Identity verification.
+- Business verification.
+- Listing management.
+- Create vehicle listing.
+- Edit vehicle listing.
+- Vehicle specifications.
+- Photo upload.
+- Image preview.
+- Listing submission.
+- Listing status tracking.
+- Pause and resume.
+- Mark as sold.
+- Listing performance.
+- Storefront management.
+- Promotions.
+- Subscription management.
+- Messages.
+Create different onboarding and management experiences for Individual, Dealer, Importer and Broker.
+D. Administration and Operations Portal
+Implement:
+- Admin dashboard.
+- Analytics.
+- User management.
+- User details.
+- Role management.
+- Permissions management.
+- Identity verification queue.
+- Identity document review.
+- Business verification.
+- Importer verification.
+- Vehicle catalog management.
+- Makes and models.
+- Vehicle variants.
+- Location management.
+- Listing management.
+- Listing moderation.
+- Reports management.
+- Seller suspension.
+- Inspection management.
+- Inspector management.
+- Promotions management.
+- Subscription management.
+- Price insight configuration.
+- Notifications.
+- Audit logs.
+- Security monitoring.
+- System health.
+- Admin settings.
+Moderators must have restricted operational permissions. Administrators have broader platform permissions.
+6. DESIGN DIRECTION
+Create a premium, modern automotive marketplace design.
+
+Brand identity:
+- Deep Navy: #10263E.
+- Secondary Blue: #1F3A56.
+- Light Background: #F5F6F8.
+- White: #FFFFFF.
+- Gold Accent: #D5A63C.
+- Primary Text: #202B36.
+- Secondary Text: #64748B.
+Use:
+- Professional automotive photography.
+- Clean typography.
+- Modern layouts.
+- Consistent spacing.
+- Premium vehicle cards.
+- Clear visual hierarchy.
+- Professional dashboard navigation.
+- High-quality data tables.
+- Accessible forms.
+- Consistent status indicators.
+Avoid:
+- Excessive gradients.
+- Glassmorphism.
+- Excessive shadows.
+- Unnecessary animations.
+- Random colors.
+- Oversized decorative elements.
+- Inconsistent components.
+The design must feel like a serious international automotive marketplace.
+7. RESPONSIVE DESIGN
+Build mobile-first responsive layouts.
+
+Support:
+- Small mobile: 320px–374px.
+- Standard mobile: 375px–767px.
+- Tablet: 768px–1023px.
+- Desktop: 1024px–1439px.
+- Large desktop: 1440px and above.
+Requirements:
+- No horizontal page overflow.
+- No clipped content.
+- No overlapping controls.
+- Responsive navigation.
+- Mobile filter drawer.
+- Mobile-friendly vehicle cards.
+- Responsive dashboards.
+- Responsive forms.
+- Responsive data tables.
+- Touch-friendly buttons.
+- Mobile-friendly photo galleries.
+- Responsive comparison tables.
+- Accessible dialogs and drawers.
+Do not simply scale desktop components down. Adapt the layout to each breakpoint.
+8. VEHICLE LISTING WORKFLOW
+Build a multi-step listing form.
+
+Step 1: Category and vehicle type.
+
+Step 2: Make, model, variant and year.
+
+Step 3: Vehicle condition and technical specifications.
+
+Step 4: Mileage and vehicle history.
+
+Step 5: Vehicle photos.
+
+Step 6: Price and negotiation type.
+
+Step 7: Approximate location.
+
+Step 8: Seller declarations.
+
+Step 9: Preview and submit.
+
+Provide:
+- Field validation.
+- Draft saving.
+- Progress indicator.
+- Back and next navigation.
+- Image reordering.
+- Image removal.
+- Upload progress.
+- Error messages.
+- Submission confirmation.
+Only valid listings can be submitted.
+9. SEARCH AND DISCOVERY
+Implement advanced search and filtering.
+
+Filters:
+- Vehicle category.
+- Make.
+- Model.
+- Price range.
+- Model year.
+- Mileage.
+- Powertrain.
+- Fuel type.
+- Transmission.
+- Condition.
+- Seller type.
+- Location.
+- Verified seller.
+- Inspected vehicle.
+Implement sorting:
+- Relevance.
+- Price.
+- Year.
+- Mileage.
+- Newest.
+- Nearest when location is available.
+Preserve filter state in shareable URLs.
+
+Only published listings must appear in public search results.
+10. TRUST AND SAFETY
+Implement:
+- Phone verification.
+- Identity verification.
+- Business verification.
+- Importer verification.
+- Evidence-backed verification badges.
+- Duplicate listing checks.
+- Duplicate image detection.
+- Suspicious price flags.
+- Community reporting.
+- Moderation workflows.
+- Seller suspension.
+- Audit logs.
+Never show a verification badge without an approved verification record.
+
+Never expose seller phone numbers in public HTML or API responses before authorized reveal.
+11. VEHICLE INSPECTION
+Implement the inspection workflow:
+
+Submitted → Seller Confirmed → Assigned → Scheduled → Completed → Report Uploaded.
+
+Implement:
+- Buyer inspection request.
+- Operations queue.
+- Inspector assignment.
+- Scheduling.
+- Buyer and seller notifications.
+- PDF report upload.
+- Report validation.
+- SHA-256 report integrity checking.
+- Inspected badge.
+- Report viewing.
+The inspection report must be accessible to authorized users.
+12. FUNCTIONALITY REQUIREMENTS
+Every visible button must perform its intended action.
+
+Every form must validate input.
+
+Every table must have useful actions.
+
+Every navigation link must work.
+
+Implement:
+- Loading states.
+- Empty states.
+- Error states.
+- Success notifications.
+- Confirmation dialogs.
+- Search.
+- Sorting.
+- Pagination.
+- Filtering.
+- Form validation.
+- Image uploads.
+- Protected routes.
+- Session handling.
+Do not use buttons that do nothing.
+
+Do not use dead navigation links.
+
+Do not present fake success messages.
+13. ARCHITECTURE AND CODE QUALITY
+Use a modular feature-based architecture.
+
+Separate:
+- Pages.
+- Components.
+- Layouts.
+- Hooks.
+- API services.
+- Types.
+- Schemas.
+- State management.
+- Utilities.
+- Authentication.
+- Authorization.
+- Testing.
+Use reusable components instead of duplicating UI.
+
+Use typed API response models.
+
+Keep business logic outside presentation components.
+
+Use environment variables for configuration.
+
+Do not expose secrets in frontend code.
+
+Do not hardcode authentication credentials.
+14. BACKEND INTEGRATION
+The intended backend is FastAPI with PostgreSQL.
+
+Prepare a centralized typed API client.
+
+Use environment configuration for the API base URL.
+
+Implement typed service interfaces for:
+- Authentication.
+- Users.
+- Vehicle catalog.
+- Listings.
+- Search.
+- Favorites.
+- Comparisons.
+- Messaging.
+- Verification.
+- Inspection.
+- Moderation.
+- Promotions.
+- Subscriptions.
+- Notifications.
+- Analytics.
+Do not assume that frontend-only validation provides security.
+
+The backend must enforce permissions, ownership, listing lifecycle rules and rate limits.
+
+If the backend is not connected, create an explicitly labeled mock development adapter. Do not pretend mock data is production data.
+15. TESTING AND ACCEPTANCE
+Create tests for:
+- Authentication.
+- Route protection.
+- Role permissions.
+- Listing creation.
+- Listing editing.
+- Photo upload validation.
+- Search filters.
+- Vehicle comparison.
+- Favorites.
+- Contact reveal limits.
+- Broker disclosure.
+- Seller quotas.
+- Moderation.
+- Verification.
+- Inspection workflows.
+- Responsive navigation.
+Run the TypeScript compiler and production build.
+
+Resolve all TypeScript errors.
+
+Resolve all build errors.
+
+Test major workflows at mobile, tablet and desktop sizes.
+16. DEVELOPMENT APPROACH
+Do not generate a collection of disconnected pages.
+
+Work in phases:
+
+Phase 1: Architecture and project setup.
+
+Phase 2: Design system and reusable components.
+
+Phase 3: Public website.
+
+Phase 4: Authentication and authorization.
+
+Phase 5: Buyer dashboard.
+
+Phase 6: Seller dashboard.
+
+Phase 7: Moderator and admin portals.
+
+Phase 8: API integration.
+
+Phase 9: Testing and responsive refinement.
+
+Phase 10: Production readiness.
+
+At the end of each phase:
+1. Explain what was implemented.
+2. List completed routes and components.
+3. Identify mock functionality.
+4. List remaining tasks.
+5. Run available tests and build checks.
+6. Fix errors before moving forward.
+FINAL INSTRUCTION
+Prioritize functional completeness, professional visual quality, maintainability, security and responsiveness.
+
+Build a cohesive product, not a collection of screenshots.
+
+Preserve all business rules from the Mekina Plus Product Development Plan.
+
+Do not silently remove features to simplify implementation.
+
+If an external integration is unavailable, implement a clearly identified integration interface and document what remains.
+
+Start by inspecting the existing project files and environment. Reuse working code where appropriate. Do not overwrite an existing project without understanding its structure.
+
+Then propose the architecture and begin implementation.
+
+
+
+
+
+6. Additional prompts — use these one at a time
+The master prompt establishes the overall project. These prompts help Google AI Studio build each part properly without trying to generate everything in one response.
+Prompt 1 — Project architecture and folder structure
+Act as a principal React 19 and TypeScript software architect.
+
+Design and implement the complete production-oriented folder structure for Mekina Plus.
+
+Use React 19, TypeScript strict mode, Vite, Tailwind CSS, React Router, TanStack Query, Zustand, React Hook Form and Zod.
+
+Create a feature-based modular architecture.
+
+Separate the following modules:
+1. Public website.
+2. Authentication.
+3. Buyer dashboard.
+4. Individual seller dashboard.
+5. Dealer dashboard.
+6. Importer dashboard.
+7. Broker dashboard.
+8. Moderator portal.
+9. Admin portal.
+10. Vehicle catalog.
+11. Vehicle listings.
+12. Search and filtering.
+13. Favorites and comparison.
+14. Messaging.
+15. Seller verification.
+16. Vehicle inspection.
+17. Promotions and subscriptions.
+18. Notifications.
+19. Analytics.
+20. Audit logs.
+Create separate directories for components, pages, layouts, hooks, services, schemas, types, stores, utilities and tests.
+
+Use lazy-loaded route modules and a centralized route configuration.
+
+Create reusable UI components.
+
+Implement a central permission system and typed API client.
+
+Provide the complete folder tree, explain each directory, create the essential files and implement working initial code.
+
+Do not put the entire application into App.tsx.
+
+
+
+
+Prompt 2 — Professional public website
+Build the complete public Mekina Plus vehicle marketplace using React 19 and strict TypeScript.
+
+Create a premium automotive marketplace with a professional navigation bar, large vehicle search section, category navigation, featured vehicles, newly listed vehicles, verified sellers, commercial vehicles and electric vehicles.
+
+Create:
+- Homepage.
+- Search results.
+- Advanced filter drawer.
+- Vehicle details.
+- Vehicle gallery.
+- Vehicle comparison.
+- Dealer storefront.
+- Importer storefront.
+- Seller profile.
+- Contact seller.
+- Login and OTP pages.
+Use professional vehicle photography, consistent vehicle cards, ETB prices and clear vehicle specifications.
+
+The search and filter functionality must work.
+
+Use realistic development data clearly labeled as mock data.
+
+Every vehicle card must navigate to its correct details page.
+
+Implement responsive desktop, tablet and mobile layouts.
+
+Do not produce static screenshots. Build real React components with working interactions.
+
+
+
+
+Prompt 3 — Seller dashboard
+Build the complete Mekina Plus seller management platform in React 19 and TypeScript.
+
+Create a premium responsive seller dashboard.
+
+Implement:
+- Seller overview.
+- Listing statistics.
+- Vehicle inventory.
+- Create listing wizard.
+- Edit listing.
+- Photo upload and preview.
+- Draft management.
+- Listing submission.
+- Moderation status.
+- Pause and resume.
+- Mark as sold.
+- Messages.
+- Storefront management.
+- Verification documents.
+- Promotions.
+- Subscription management.
+Support four seller types: Individual, Dealer, Importer and Broker.
+
+Implement conditional forms and role-specific permissions.
+
+Enforce the maximum two active listings for individual sellers in the development business logic, while documenting that the production backend must enforce the same rule.
+
+Implement importer stock statuses: Available Locally, In Transit, Customs Clearing and Pre-Order.
+
+Display the mandatory broker ownership disclosure.
+
+Every form, button, tab and navigation item must work.
+
+Use reusable typed components and responsive layouts.
+
+
+
+
+Prompt 4 — Admin and moderator dashboards
+Act as a senior enterprise SaaS dashboard developer.
+
+Build the complete Mekina Plus administration and operations portal using React 19 and TypeScript.
+
+Create a premium professional dashboard with a collapsible sidebar, top navigation, analytics, search, filters, tables, detail panels, dialogs and status indicators.
+
+Implement separate permissions for Admin and Moderator.
+
+Admin modules:
+- Dashboard and analytics.
+- User management.
+- Roles and permissions.
+- Identity verification.
+- Business verification.
+- Importer verification.
+- Vehicle catalog.
+- Makes and models.
+- Vehicle variants.
+- Location management.
+- Listing management.
+- Promotions.
+- Subscription plans.
+- Inspection management.
+- Inspector management.
+- Price insights configuration.
+- Reports.
+- Audit logs.
+- Notifications.
+- System health.
+- Settings.
+Moderator modules:
+- Listing review queue.
+- Listing investigation.
+- Duplicate detection results.
+- Suspicious price flags.
+- Community reports.
+- Listing approval and rejection.
+- Correction requests.
+- Seller suspension where authorized.
+- Inspection queue.
+- Inspector assignment.
+- Inspection scheduling.
+- Inspection report review.
+Provide detailed record views, approval dialogs, rejection reasons, confirmation messages and audit history.
+
+Do not allow moderators to access administrator-only settings.
+
+Do not allow historical audit records to be edited or deleted.
+
+Use responsive desktop, tablet and mobile layouts.
+
+
+
+
+Prompt 5 — Mobile responsiveness
+Act as an expert responsive frontend engineer.
+
+Audit and improve the entire Mekina Plus React 19 and TypeScript application for responsive behavior.
+
+Test the interface at:
+- 320px.
+- 360px.
+- 375px.
+- 390px.
+- 430px.
+- 768px.
+- 1024px.
+- 1280px.
+- 1440px.
+- 1920px.
+Fix:
+- Horizontal overflow.
+- Broken grids.
+- Overlapping navigation.
+- Clipped forms.
+- Unreadable tables.
+- Oversized dialogs.
+- Unusable dropdowns.
+- Broken vehicle images.
+- Inaccessible buttons.
+- Poor mobile spacing.
+Implement:
+- Mobile navigation.
+- Bottom navigation where appropriate.
+- Collapsible sidebars.
+- Mobile filter drawers.
+- Responsive vehicle cards.
+- Mobile-friendly forms.
+- Responsive comparison tables.
+- Touch-friendly controls.
+- Appropriate image aspect ratios.
+Do not merely reduce font sizes.
+
+Adapt the actual component layout to each breakpoint.
+
+Keep the desktop design professional and visually consistent.
+
+After making changes, verify all important pages using automated responsive tests.
+
+
+
+
+Prompt 6 — Quality assurance and bug fixing
+Act as a senior QA engineer and React 19 TypeScript code reviewer.
+
+Audit the entire Mekina Plus application.
+
+Do not redesign or remove existing features without justification.
+
+Inspect every route, component, form, button, API service and role permission.
+
+Test these workflows:
+1. Visitor browses vehicles.
+2. Visitor searches and applies filters.
+3. Buyer registers with an Ethiopian phone number.
+4. Buyer verifies OTP.
+5. Buyer saves a favorite.
+6. Buyer compares four vehicles.
+7. Buyer contacts a seller.
+8. Seller creates a vehicle listing.
+9. Seller uploads vehicle photos.
+10. Seller submits a listing.
+11. Moderator reviews the listing.
+12. Admin verifies seller documents.
+13. Buyer requests a vehicle inspection.
+14. Operations assigns an inspector.
+15. Inspector uploads a PDF report.
+16. Admin manages vehicle categories.
+17. Dealer manages inventory.
+18. Importer updates vehicle stock status.
+19. Broker listings display the required disclosure.
+Verify mobile, tablet and desktop behavior.
+
+Run TypeScript checks, unit tests, component tests, integration tests and end-to-end tests.
+
+Find and fix broken navigation, nonfunctional buttons, missing validation, invalid states, permission vulnerabilities and rendering errors.
+
+Provide a final report of passed tests, failed tests and unresolved integrations.
+
+
+
+
+7. TypeScript coding standards — very important
+Tell Google AI Studio to follow these standards throughout the project.
+
+1. Never use any unnecessarily.
+
+Bad:
+const VehicleCard = (props: any) => {
+  return <div>{props.vehicle.name}</div>;
+};
+
+
+Good:
+interface Vehicle {
+  id: string;
+  make: string;
+  model: string;
+  year: number;
+  price: number;
+  currency: "ETB";
+  condition: "BRAND_NEW" | "FOREIGN_USED" | "LOCAL_USED";
+  imageUrl: string;
+}
+
+interface VehicleCardProps {
+  vehicle: Vehicle;
+  onFavorite?: (vehicleId: string) => void;
+}
+
+export function VehicleCard({
+  vehicle,
+  onFavorite,
+}: VehicleCardProps) {
+  return (
+    <article>
+      <img
+        src={vehicle.imageUrl}
+        alt={`${vehicle.year} ${vehicle.make} ${vehicle.model}`}
+      />
+
+      <h3>
+        {vehicle.make} {vehicle.model}
+      </h3>
+
+      <p>
+        ETB {vehicle.price.toLocaleString()}
+      </p>
+
+      <button onClick={() => onFavorite?.(vehicle.id)}>
+        Add to favorites
+      </button>
+    </article>
+  );
+}
+
+
+2. Separate business logic from UI.
+
+For example:
+features/
+└── vehicles/
+    ├── components/
+    │   ├── VehicleCard.tsx
+    │   ├── VehicleGallery.tsx
+    │   └── VehicleSpecifications.tsx
+    ├── pages/
+    │   ├── VehicleDetailsPage.tsx
+    │   └── VehicleSearchPage.tsx
+    ├── hooks/
+    │   └── useVehicles.ts
+    ├── services/
+    │   └── vehicleService.ts
+    ├── schemas/
+    │   └── vehicleSchema.ts
+    └── types/
+        └── vehicle.types.ts
+
+
+3. Use strict TypeScript configuration.
+
+Recommended:
+{
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noEmit": true
+  }
+}
+
+
+Also require:
+- Typed API requests and responses.
+- Reusable interfaces and types.
+- Zod schemas for form validation.
+- Proper error handling.
+- No duplicated business logic.
+- No giant components.
+- No unnecessary type assertions.
+8. Recommended implementation order
+Do not ask Google AI Studio to generate all 100+ screens simultaneously. That can result in inconsistent components, missing pages and broken interactions.
+
+Follow this development sequence:
+Mekina Plus development roadmap
+1. Phase 1 — Foundation
+   Start here
+   React 19, TypeScript, Vite, folder structure, routing, design system and reusable components.
+2. Phase 2 — Public marketplace
+   
+   Homepage, vehicle categories, search, filters, listing cards, details and comparison.
+3. Phase 3 — Authentication
+   
+   Phone registration, OTP, sessions and role-based permissions.
+4. Phase 4 — Buyer platform
+   
+   Favorites, alerts, chat, inspection requests and reports.
+5. Phase 5 — Seller platform
+   
+   Individual, Dealer, Importer and Broker dashboards, listing wizard and storefronts.
+6. Phase 6 — Operations portal
+   
+   Moderation, reports, verification review and inspection assignments.
+7. Phase 7 — Admin portal
+   
+   User management, roles, catalog, subscriptions, analytics and audit logs.
+8. Phase 8 — Backend integration
+   
+   FastAPI, PostgreSQL, storage, notifications and API integration.
+9. Phase 9 — Testing
+   
+   Functional, security, accessibility, responsive and performance testing.
+10. Phase 10 — Release
+    
+    Production configuration, deployment, monitoring and recovery testing.
+
+Your product plan contains 84 functional requirements: 37 critical (P1), 37 high (P2) and 10 medium (P3). Use those priorities when deciding what must work first. (PDF page 9.) mekina(2).pdf
+
+9. My most important advice for Google AI Studio
+Before starting, upload your complete mekina(2).pdf to Google AI Studio and give it the master prompt.
+
+Then give it this additional instruction:
+IMPORTANT DEVELOPMENT RULE:
+
+Treat the attached Mekina Plus Product Development Plan as the source of truth.
+
+Before implementing each feature, identify its functional requirements, relevant user roles, permissions, workflows and acceptance criteria.
+
+Maintain a requirements-to-implementation checklist.
+
+For every screen, document:
+1. Screen ID and screen name.
+2. Primary actor.
+3. Purpose.
+4. User actions.
+5. Required data.
+6. Validation rules.
+7. Navigation destinations.
+8. Loading, empty, error and success states.
+9. Mobile and desktop behavior.
+10. Test cases.
+Do not mark a feature complete merely because its UI has been generated.
+
+A feature is complete only when its intended interactions work, its permissions are enforced, its validation passes and its acceptance criteria are tested.
+
+Preserve existing working code and never replace the entire project just to implement one new module.
+
+Build incrementally and verify each phase before continuing.
+
+
+
+
+10. Final recommendation: What you should build
+Mekina Plus
+ETHIOPIA'S VEHICLE DISCOVERY & TRUST MARKETPLACE
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+18
+
+
+
+
+
+
+
+
+
+
+
+
+Public website
+MVP
+
+Responsive desktop and mobile browser experience.
+
+Buyer and seller dashboards
+MVP
+
+Complete role-specific vehicle marketplace workflows.
+
+Admin and moderator portals
+MVP
+
+Verification, moderation, inspection and platform administration.
+
+Native Android application
+Future release
+
+Separate Flutter application using the same FastAPI backend.
+
+One final distinction: React 19 + TypeScript builds your website, including its mobile-responsive experience. It does not automatically produce a native Android application. Keep the backend shared so the future Flutter application can reuse the same authentication, listings, search, messaging and inspection APIs.
+
+My strongest recommendation is to finish the responsive public website and the complete admin/seller workflows before starting the native Android application. This will give Mekina Plus a consistent foundation and prevent you from maintaining two unfinished applications.
+
+I can also help turn the 27-page product plan into a complete, traceable 84-requirement implementation checklist with screen IDs, React components, routes and acceptance tests.

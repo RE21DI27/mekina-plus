@@ -1,0 +1,6 @@
+{
+  "name": "Mekina Plus",
+  "description": "Ethiopia's vehicle discovery and trust marketplace for buying, comparing, inspecting, and listing cars, trucks, pickups, vans, buses, motorcycles, and Bajaj three-wheelers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
