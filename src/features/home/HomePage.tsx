@@ -30,6 +30,27 @@ const CATEGORY_TILES: { id: VehicleCategory; label: string; subtitle: string; ic
   { id: 'MOTO_BAJAJ', label: 'Bajaj & Moto', subtitle: 'RE 4S & TVS', icon: <Bike className="w-5 h-5" /> },
 ];
 
+const PRODUCT_PILLARS: { title: string; description: string; icon: React.ReactNode }[] = [
+  {
+    title: 'Buy with confidence',
+    description:
+      'Phone-verified sellers, business and inspection badges, price insights from comparable listings, and 150-point independent inspection reports.',
+    icon: <ShieldCheck className="w-5 h-5" />,
+  },
+  {
+    title: 'Contact safely',
+    description:
+      'Masked phone numbers with rate-limited reveals, WhatsApp links and listing-based in-app chat keep number harvesting and spam calls in check.',
+    icon: <ClipboardCheck className="w-5 h-5" />,
+  },
+  {
+    title: 'Sell directly',
+    description:
+      'Individuals, dealers, importers and brokers each get rules that fit their seller type, with moderation and reports keeping listings honest.',
+    icon: <Building2 className="w-5 h-5" />,
+  },
+];
+
 const BUDGET_BANDS = [
   { label: 'Under 1.5M ETB', min: '', max: '1500000' },
   { label: '1.5M – 3M ETB', min: '1500000', max: '3000000' },
@@ -437,6 +458,40 @@ export function HomePage() {
               </Link>
             );
           })}
+        </div>
+      </section>
+
+      {/* Product summary for first-time visitors */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+        <div className="max-w-2xl space-y-2">
+          <h2 className="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">What Mekina Plus is</h2>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            A vehicle discovery and trust platform for Ethiopia. Buyers search, compare and check prices, then contact sellers
+            directly. Mekina Plus does not process payments or sell vehicles online, and it takes no commission on sales.
+          </p>
+        </div>
+
+        <div className="grid gap-3 sm:gap-4 md:grid-cols-3">
+          {PRODUCT_PILLARS.map((pillar) => (
+            <article
+              key={pillar.title}
+              className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-line dark:border-slate-800 space-y-3"
+            >
+              <div className="w-10 h-10 rounded-xl bg-field dark:bg-slate-800 text-action-500 dark:text-action-300 flex items-center justify-center">
+                {pillar.icon}
+              </div>
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">{pillar.title}</h3>
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{pillar.description}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 sm:p-5 rounded-2xl bg-field dark:bg-slate-900 border border-line dark:border-slate-800">
+          <p className="text-sm font-semibold text-slate-900 dark:text-white">See the mobile app running on a phone-sized screen.</p>
+          <Button variant="outline" onClick={() => navigate('/mobile-demo')}>
+            Open mobile demo
+            <ArrowRight className="w-4 h-4" />
+          </Button>
         </div>
       </section>
 
