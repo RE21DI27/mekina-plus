@@ -14,6 +14,7 @@ import { ComparePage } from './features/compare/ComparePage';
 import { StorefrontPage } from './features/storefront/StorefrontPage';
 import { LoginPage, OtpVerifyPage } from './features/auth/AuthPages';
 import { PrototypeNavigatorPage } from './features/prototype-navigator/PrototypeNavigatorPage';
+import { MobileDemoPage } from './features/mobile-demo/MobileDemoPage';
 
 // Buyer
 import {
@@ -118,6 +119,7 @@ export default function App() {
             <Route path="/compare" element={<ComparePage />} />
             <Route path="/dealer/:slug" element={<StorefrontPage />} />
             <Route path="/prototype" element={<PrototypeNavigatorPage />} />
+        <Route path="/mobile-demo" element={<MobileDemoPage />} />
 
             {/* Auth */}
             <Route path="/auth/login" element={<LoginPage />} />

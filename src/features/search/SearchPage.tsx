@@ -279,6 +279,7 @@ export function SearchPage() {
         <FigureLabel fig="2.6" />
       </div>
 
+      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Vehicle</p>
       <Select
         label="Category"
         value={filters.category}
@@ -321,6 +322,7 @@ export function SearchPage() {
         </Select>
       </div>
 
+      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 pt-1">Price &amp; Year</p>
       <div className="grid grid-cols-2 gap-2.5">
         <Input
           label="Min Price (ETB)"
@@ -403,6 +405,7 @@ export function SearchPage() {
         />
       </div>
 
+      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 pt-1">Seller &amp; Location</p>
       <Select
         label="Seller Type"
         value={filters.sellerType}
@@ -443,6 +446,7 @@ export function SearchPage() {
         </Select>
       </div>
 
+      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 pt-1">Trust</p>
       <div className="pt-2 space-y-2.5 border-t border-slate-200 dark:border-slate-800">
         <label className="flex items-center justify-between min-h-[40px] text-sm font-medium cursor-pointer">
           <span>Verified Sellers Only</span>
@@ -537,6 +541,27 @@ export function SearchPage() {
               />
             ))}
         </div>
+
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-1">
+          {(Object.keys(CATEGORY_LABELS) as VehicleCategory[]).map((cat) => {
+            const active = filters.category === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                aria-pressed={active}
+                onClick={() => updateFilter('category', active ? '' : cat)}
+                className={`shrink-0 min-h-[38px] px-4 rounded-full text-xs font-semibold whitespace-nowrap border cursor-pointer transition-colors ${
+                  active
+                    ? 'bg-navy-900 border-navy-900 text-white dark:bg-action-400 dark:border-action-400'
+                    : 'bg-white border-slate-200 text-navy-900 hover:border-action-500 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100'
+                }`}
+              >
+                {CATEGORY_LABELS[cat]}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Main Split: Left Desktop Sidebar + Right Results */}
@@ -618,7 +643,7 @@ export function SearchPage() {
 
           {/* Results Grid / Skeleton / Empty */}
           {loading ? (
-            <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
               {[1, 2, 3, 4, 5, 6].map((n) => (
                 <Card key={n} padding="none" className="overflow-hidden">
                   <Skeleton className="aspect-[16/10] w-full rounded-none" />
@@ -641,7 +666,7 @@ export function SearchPage() {
             <div
               className={
                 layout === 'grid'
-                  ? 'grid grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-5'
+                  ? 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5'
                   : 'flex flex-col gap-4'
               }
             >

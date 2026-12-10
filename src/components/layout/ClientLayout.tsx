@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Home,
@@ -14,6 +15,53 @@ import {
 import { useApp } from '../../context/AppContext';
 import { isSellerRole, isStaffRole } from '../../services/businessRules';
 import { BrandLogo } from '../ui/BrandLogo';
+
+function MobileTabLink({
+  to,
+  label,
+  icon,
+  end,
+  badge,
+}: {
+  to: string;
+  label: string;
+  icon: ReactNode;
+  end?: boolean;
+  badge?: number;
+}) {
+  return (
+    <NavLink
+      to={to}
+      end={end}
+      aria-label={label}
+      className="flex flex-col items-center justify-end gap-1 min-h-[44px] text-slate-500 dark:text-slate-400"
+    >
+      {({ isActive }) => (
+        <>
+          <span
+            className={`relative w-12 h-7 rounded-full flex items-center justify-center transition-colors ${
+              isActive ? 'bg-action-50 dark:bg-action-500/20 text-action-500 dark:text-action-300' : ''
+            }`}
+          >
+            {icon}
+            {typeof badge === 'number' && badge > 0 && (
+              <span className="absolute -top-0.5 right-1 min-w-[16px] h-4 px-1 rounded-full bg-coral-500 text-white text-[9px] font-bold flex items-center justify-center tabular-nums">
+                {badge}
+              </span>
+            )}
+          </span>
+          <span
+            className={`text-[10px] leading-none ${
+              isActive ? 'font-bold text-action-500 dark:text-action-300' : 'font-semibold'
+            }`}
+          >
+            {label}
+          </span>
+        </>
+      )}
+    </NavLink>
+  );
+}
 
 export function ClientLayout() {
   const { state, dispatch } = useApp();
@@ -171,7 +219,7 @@ export function ClientLayout() {
       </header>
 
       {/* Main Content */}
-      <main className={`flex-1 w-full min-w-0 ${hideMobileTabBar ? 'pb-24 md:pb-12' : 'pb-22 md:pb-12'}`}>
+      <main className="flex-1 w-full min-w-0 pb-24 md:pb-12">
         <Outlet />
       </main>
 
@@ -222,101 +270,40 @@ export function ClientLayout() {
         </div>
       </footer>
 
-      {/* Native Mobile Bottom Tab Bar (< 768px) with circular active indigo highlight */}
+      {/* Native Mobile Bottom Tab Bar (< 768px) with labeled tabs and a raised Sell action */}
       {!hideMobileTabBar && (
         <nav
           aria-label="Mobile navigation"
           className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-navy-950/95 backdrop-blur-md border-t border-line dark:border-slate-800 pb-safe shadow-[0_-4px_20px_rgba(30,23,71,0.06)]"
         >
-          <div className="grid grid-cols-5 items-center h-16 px-2">
-            <NavLink
-              to="/"
-              end
-              aria-label="Home"
-              className="flex flex-col items-center justify-center min-h-[44px]"
-            >
-              {({ isActive }) => (
-                <span
-                  className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
-                    isActive
-                      ? 'bg-action-500 dark:bg-action-400 text-white shadow-sm'
-                      : 'text-slate-500 dark:text-slate-400 hover:text-action-500'
-                  }`}
-                >
-                  <Home className="w-5 h-5" />
-                </span>
-              )}
-            </NavLink>
+          <div className="grid grid-cols-5 items-end h-[68px] px-2 pb-1.5">
+            <MobileTabLink to="/" end label="Home" icon={<Home className="w-5 h-5" />} />
+            <MobileTabLink to="/search" label="Browse" icon={<Search className="w-5 h-5" />} />
 
-            <NavLink
-              to="/search"
-              aria-label="Search"
-              className="flex flex-col items-center justify-center min-h-[44px]"
-            >
-              {({ isActive }) => (
-                <span
-                  className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
-                    isActive
-                      ? 'bg-action-500 dark:bg-action-400 text-white shadow-sm'
-                      : 'text-slate-500 dark:text-slate-400 hover:text-action-500'
-                  }`}
-                >
-                  <Search className="w-5 h-5" />
-                </span>
-              )}
-            </NavLink>
-
-            <div className="flex items-center justify-center">
+            <div className="flex flex-col items-center justify-end gap-1">
               <button
                 type="button"
                 onClick={() => navigate(state.role === 'VISITOR' ? '/seller/onboarding' : '/seller/create')}
                 aria-label="Sell a vehicle"
-                className="w-11 h-11 rounded-2xl bg-action-500 hover:bg-action-600 dark:bg-action-400 text-white shadow-md flex items-center justify-center active:scale-95 transition-transform cursor-pointer"
+                className="-mt-6 w-12 h-12 rounded-2xl bg-action-500 hover:bg-action-600 dark:bg-action-400 text-white shadow-lg ring-4 ring-white dark:ring-navy-950 flex items-center justify-center active:scale-95 transition-transform cursor-pointer"
               >
                 <Plus className="w-5 h-5" />
               </button>
+              <span className="text-[10px] leading-none font-semibold text-slate-500 dark:text-slate-400">Sell</span>
             </div>
 
-            <NavLink
+            <MobileTabLink
               to="/compare"
-              aria-label="Compare vehicles"
-              className="relative flex flex-col items-center justify-center min-h-[44px]"
-            >
-              {({ isActive }) => (
-                <span
-                  className={`relative w-10 h-10 rounded-full flex items-center justify-center transition-all ${
-                    isActive
-                      ? 'bg-action-500 dark:bg-action-400 text-white shadow-sm'
-                      : 'text-slate-500 dark:text-slate-400 hover:text-action-500'
-                  }`}
-                >
-                  <Scale className="w-5 h-5" />
-                  {state.compareIds.length > 0 && (
-                    <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-coral-500 text-white text-[9px] font-bold flex items-center justify-center tabular-nums">
-                      {state.compareIds.length}
-                    </span>
-                  )}
-                </span>
-              )}
-            </NavLink>
+              label="Compare"
+              icon={<Scale className="w-5 h-5" />}
+              badge={state.compareIds.length}
+            />
 
-            <NavLink
+            <MobileTabLink
               to={state.role === 'VISITOR' ? '/buyer/favorites' : accountTarget}
-              aria-label={state.role === 'VISITOR' ? 'Saved vehicles' : accountLabel}
-              className="flex flex-col items-center justify-center min-h-[44px]"
-            >
-              {({ isActive }) => (
-                <span
-                  className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
-                    isActive
-                      ? 'bg-action-500 dark:bg-action-400 text-white shadow-sm'
-                      : 'text-slate-500 dark:text-slate-400 hover:text-action-500'
-                  }`}
-                >
-                  {state.role === 'VISITOR' ? <Heart className="w-5 h-5" /> : <UserIcon className="w-5 h-5" />}
-                </span>
-              )}
-            </NavLink>
+              label={state.role === 'VISITOR' ? 'Saved' : accountLabel}
+              icon={state.role === 'VISITOR' ? <Heart className="w-5 h-5" /> : <UserIcon className="w-5 h-5" />}
+            />
           </div>
         </nav>
       )}
