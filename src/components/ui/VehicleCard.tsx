@@ -85,6 +85,12 @@ export function VehicleCard({ listing, layout = 'grid', compact = false }: Vehic
           year={listing.specs.year}
         />
 
+        {primaryTrustBadge && (
+          <span className="absolute top-2 left-2 sm:hidden">
+            <TrustBadge badge={primaryTrustBadge} />
+          </span>
+        )}
+
         {listing.status === 'SOLD' && (
           <div className="absolute inset-0 bg-navy-950/60 flex items-center justify-center">
             <span className="px-3 py-1 rounded-lg bg-white text-slate-900 font-bold text-xs tracking-wide uppercase">

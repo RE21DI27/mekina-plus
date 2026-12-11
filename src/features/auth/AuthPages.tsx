@@ -287,16 +287,30 @@ export function OtpVerifyPage() {
         </div>
 
         <form onSubmit={handleVerify} className="space-y-4">
-          <Input
-            label="Verification Code"
-            inputMode="numeric"
-            maxLength={6}
-            placeholder="123456"
-            value={code}
-            onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-            className="text-center font-mono text-xl tracking-[0.4em] font-bold"
-            required
-          />
+          <label className="relative block">
+            <span className="sr-only">Verification code</span>
+            <span className="grid grid-cols-6 gap-2" aria-hidden="true">
+              {Array.from({ length: 6 }, (_, idx) => (
+                <span
+                  key={idx}
+                  className={`flex h-14 items-center justify-center rounded-xl border-2 text-2xl font-bold tabular-nums text-navy-900 dark:text-white ${
+                    idx === code.length ? 'border-action-500 dark:border-action-300' : 'border-line dark:border-slate-700'
+                  }`}
+                >
+                  {code[idx] ?? ''}
+                </span>
+              ))}
+            </span>
+            <input
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              maxLength={6}
+              value={code}
+              onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+              className="absolute inset-0 h-full w-full cursor-text opacity-0"
+              required
+            />
+          </label>
 
           <div className="flex items-center justify-between text-xs">
             <span className="text-slate-500 dark:text-slate-400 tabular-nums">

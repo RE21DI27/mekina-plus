@@ -61,7 +61,7 @@ const BUDGET_BANDS = [
 export function SplashPage() {
   const navigate = useNavigate();
   return (
-    <div className="min-h-dvh bg-white dark:bg-navy-950 text-slate-900 dark:text-white flex flex-col justify-between p-6 max-w-md mx-auto md:my-8 md:min-h-[680px] md:rounded-3xl md:border md:border-line md:dark:border-slate-800 md:shadow-xl relative overflow-hidden">
+    <div className="min-h-dvh bg-navy-900 text-white flex flex-col justify-between p-6 max-w-md mx-auto md:my-8 md:min-h-[680px] md:rounded-3xl md:shadow-xl relative overflow-hidden">
       <div className="flex items-center justify-between">
         <FigureLabel fig="2.1" title="Splash Screen" />
         <Link to="/prototype" className="text-xs font-semibold text-slate-500 hover:text-action-500 dark:hover:text-action-300">
@@ -71,16 +71,18 @@ export function SplashPage() {
 
       <div className="my-auto space-y-6 py-8">
         <div className="space-y-3 text-left">
-          <BrandLogo variant="client" size="lg" />
-          <h1 className="text-3xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white">
+          <div className="inline-flex rounded-2xl bg-white px-4 py-3">
+            <BrandLogo variant="client" size="lg" />
+          </div>
+          <h1 className="text-3xl font-extrabold tracking-tight leading-tight text-white">
             Discover Verified Ethiopian Mobility
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          <p className="text-sm text-white/75 leading-relaxed">
             Compare verified cars, EVs, pickups, and commercial fleets with statistical ETB price benchmarks and 150-point inspections.
           </p>
         </div>
 
-        <div className="rounded-2xl overflow-hidden border border-line dark:border-slate-800">
+        <div className="rounded-3xl overflow-hidden bg-white/5 ring-1 ring-white/10">
           <VehicleVisual
             bodyStyle="SUV"
             make="Toyota"
@@ -96,7 +98,7 @@ export function SplashPage() {
           Get Started
           <ArrowRight className="w-4 h-4" />
         </Button>
-        <Button fullWidth variant="ghost" onClick={() => navigate('/')}>
+        <Button fullWidth variant="ghost" className="text-white/80 hover:text-white hover:bg-white/10" onClick={() => navigate('/')}>
           Skip to Marketplace
         </Button>
       </div>
@@ -113,19 +115,28 @@ export function OnboardingPage() {
     {
       title: 'Verified Ethiopian Vehicles',
       desc: 'Browse duty-paid passenger cars, EVs, pickups, commercial trucks, and Bajaj across Addis Ababa, Adama, Hawassa, Bahir Dar, Mekelle, and Dire Dawa.',
-      icon: <ShieldCheck className="w-10 h-10 text-action-500 dark:text-action-300" />,
+      bodyStyle: 'SUV',
+      make: 'Toyota',
+      model: 'Land Cruiser',
+      year: 2024,
     },
     {
       title: 'Compare & Check Market Prices',
       desc: 'Evaluate asking prices against statistical cohort ranges and compare up to 4 vehicles side by side before calling any seller.',
-      icon: <Scale className="w-10 h-10 text-action-500 dark:text-action-300" />,
+      bodyStyle: 'SEDAN',
+      make: 'Toyota',
+      model: 'Corolla',
+      year: 2021,
     },
     {
       title: '150-Point Independent Inspections',
       desc: 'Book certified hub inspections with SHA-256 verified PDF reports, including EV battery State of Health checks. Negotiate and close offline safely.',
-      icon: <ClipboardCheck className="w-10 h-10 text-action-500 dark:text-action-300" />,
+      bodyStyle: 'PICKUP',
+      make: 'Toyota',
+      model: 'Hilux',
+      year: 2022,
     },
-  ];
+  ] as const;
 
   const finish = () => {
     dispatch({ type: 'MARK_ONBOARDING_SEEN' });
@@ -146,8 +157,14 @@ export function OnboardingPage() {
       </div>
 
       <div className="my-auto text-center space-y-6 py-8">
-        <div className="w-24 h-24 mx-auto rounded-3xl bg-action-50 dark:bg-navy-900 flex items-center justify-center">
-          {slides[step].icon}
+        <div className="w-full max-w-xs mx-auto rounded-3xl overflow-hidden">
+          <VehicleVisual
+            bodyStyle={slides[step].bodyStyle}
+            make={slides[step].make}
+            model={slides[step].model}
+            year={slides[step].year}
+            aspect="card"
+          />
         </div>
         <div className="space-y-2.5">
           <p className="text-xs font-semibold text-action-500 dark:text-action-300">
